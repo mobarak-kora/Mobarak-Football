@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohamed Mobarak | عالم كرة القدم</title>
+<style>
+:root{--red:#c90016;--gold:#e8b83e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}body{margin:0;background:#080808;color:#f7f4ee;font-family:Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(900px,94%);margin:auto}
+header{padding:24px 0;background:linear-gradient(110deg,#3b0a0c,#080808 45%,#080d16);text-align:center}
+h1{margin:0;color:#f6d47b;font:bold clamp(1.8rem,8vw,3.5rem) Georgia,serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:#0c0c0c;border-block:1px solid #9b742a;display:flex;overflow-x:auto;padding:8px;z-index:5}
+nav a{padding:10px 14px;border-radius:9px;font-weight:bold;white-space:nowrap}nav a:first-child{background:var(--red)}
+.box{margin-top:20px;border:1px solid #72521b;border-radius:15px;background:#121212;overflow:hidden}
+.box h2{margin:0;padding:12px 16px;background:linear-gradient(100deg,#d00018,#70000b);font-size:1.1rem}
+.body{padding:15px;line-height:1.8}
+form{display:flex;flex-wrap:wrap;gap:9px}
+input{flex:1;min-width:180px;padding:13px;border:2px solid var(--gold);border-radius:11px;background:#f5f5f5;color:#111;font-size:1rem}
+button{border:0;border-radius:11px;padding:13px 22px;background:#c90016;color:#fff;font-weight:bold;cursor:pointer}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.links[hidden]{display:none}
+.links a{text-align:center;padding:12px 8px;border:1px solid #76571f;border-radius:10px;background:#19090a;color:#f7e5b5;font-weight:bold}
+.match{padding:10px 0;border-bottom:1px solid #333;text-align:center}.match small{display:block;color:var(--gold)}
+footer{margin-top:30px;border-top:1px solid #8b6420;padding:20px;text-align:center;color:#e9c15c}
+#langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px}#langs button{padding:6px 12px;background:#222}#langs button.on{background:var(--gold);color:#000}
+</style>
+</head>
+<body>
+<header id="home"><h1 dir="ltr">Mohamed Mobarak</h1><p>🦅 بوابتك لعالم كرة القدم ⚽</p></header>
+<div id="langs"></div>
+<nav><a href="#home">الرئيسية</a><a href="#finder">الأخبار</a><a href="#finder">الانتقالات</a><a href="#finder">المباريات</a><a href="#clubs">الفرق</a></nav>
+<main class="wrap">
+<section class="box" id="finder"><h2>🔎 ابحث عن أي فريق</h2><div class="body">
+  <form id="form"><input id="team" type="search" placeholder="مثال: الأهلي، ريال مدريد..." aria-label="اسم الفريق" required><button>ابحث</button></form>
+  <div class="links" id="links" hidden></div>
+</div></section>
+<section class="box"><h2 id="natTitle"></h2><div class="body"><select id="nat" style="width:100%;padding:13px;border:2px solid var(--gold);border-radius:11px;font-size:1rem"></select></div></section>
+<section class="box" id="clubs"><h2>⭐ أندية تتابعها</h2><div class="body links" id="quick" style="margin:0"></div></section>
+</main>
+<footer><strong>Mohamed Mobarak</strong><br>كرة القدم شغف لا ينتهي ⚽</footer>
+<script>
+const $ = id => document.getElementById(id);
+const q = s => document.querySelector(s);
+// الترتيب: اللغة، عنوان فرعي، القائمة (5)، عنوان البحث، مثال، زر، الأندية، الخاتمة، الأزرار (6)، كلمات البحث (6)
+const L = {
+ar:["العربية","بوابتك لعالم كرة القدم",["الرئيسية","الأخبار","الانتقالات","المباريات","الفرق"],"ابحث عن أي فريق","اكتب اسم الفريق","ابحث","أندية تتابعها","كرة القدم شغف لا ينتهي",["ترتيب الفريق","المباريات القادمة","آخر الأخبار","الانتقالات","اللاعيبة","كل شيء"],["ترتيب الدوري","المباريات القادمة والمواعيد","آخر الأخبار اليوم","انتقالات وصفقات","قائمة اللاعبين وأعمارهم","كرة القدم"]],
+en:["English","Your gateway to world football",["Home","News","Transfers","Matches","Teams"],"Search for any team","Type a team name","Search","Clubs you follow","Football, a passion that never ends",["Standings","Next matches","Latest news","Transfers","Players","Everything"],["league standings","fixtures","latest news","transfers","squad ages","football club"]],
+fr:["Français","Votre porte vers le football mondial",["Accueil","Actualités","Transferts","Matchs","Équipes"],"Chercher une équipe","Nom de l’équipe","Chercher","Vos clubs","Le football, une passion sans fin",["Classement","Prochains matchs","Actualités","Transferts","Joueurs","Tout"],["classement","calendrier des matchs","actualités","mercato transferts","effectif","club de football"]],
+es:["Español","Tu puerta al fútbol mundial",["Inicio","Noticias","Fichajes","Partidos","Equipos"],"Busca cualquier equipo","Nombre del equipo","Buscar","Tus clubes","El fútbol, una pasión sin fin",["Clasificación","Próximos partidos","Noticias","Fichajes","Jugadores","Todo"],["clasificación","calendario de partidos","últimas noticias","fichajes","plantilla","club de fútbol"]],
+zh:["中文","世界足球门户",["首页","新闻","转会","赛程","球队"],"搜索任意球队","输入球队名称","搜索","关注的球队","足球，永不止息的热爱",["积分榜","下一场比赛","最新消息","转会","球员","全部"],["联赛积分榜","赛程","最新新闻","转会","球员名单","足球俱乐部"]],
+ja:["日本語","世界のサッカーへの入口",["ホーム","ニュース","移籍","試合","チーム"],"チームを検索","チーム名を入力","検索","注目のクラブ","サッカーへの情熱は終わらない",["順位表","次の試合","最新ニュース","移籍","選手","すべて"],["順位表","試合日程","最新ニュース","移籍情報","選手一覧","サッカークラブ"]]
+};
+const order = ["ar","en","fr","es","zh","ja"];
+const clubs = [
+ [["الأهلي","Al Ahly","Al Ahly","Al Ahly","开罗国民","アル・アハリ"],"https://www.alahlyegypt.com/en/football/schedule"],
+ [["ريال مدريد","Real Madrid","Real Madrid","Real Madrid","皇家马德里","レアル・マドリード"],"https://www.realmadrid.com/en-US/football/schedule"],
+ [["ليفربول","Liverpool","Liverpool","Liverpool","利物浦","リヴァプール"],"https://www.liverpoolfc.com/fixtures"],
+ [["مانشستر سيتي","Manchester City","Manchester City","Manchester City","曼城","マンチェスター・シティ"],"https://www.mancity.com/fixtures"],
+ [["برشلونة","Barcelona","Barcelone","Barcelona","巴塞罗那","バルセロナ"],"https://www.fcbarcelona.com/en/football/first-team/calendar"],
+ [["بايرن ميونخ","Bayern Munich","Bayern Munich","Bayern de Múnich","拜仁慕尼黑","バイエルン・ミュンヘン"],"https://fcbayern.com/en/fixtures/profis/alle"]
+];
+let lang = "ar", current = "";
+const norm = t => t.toLowerCase().replace(/[أإ]/g, "ا").replace("النادي ", "").trim();
+
+function open_(team) {
+  current = team; $("team").value = team;
+  const t = L[lang], club = clubs.find(c => c[0].some(n => norm(n) === norm(team)));
+  const icons = ["🏆","📅","📰","🔄","👥","🌐"];
+  $("links").replaceChildren(...t[8].map((label, i) => {
+    const a = document.createElement("a");
+    a.textContent = icons[i] + " " + label;
+    let url = "https://duckduckgo.com/?q=" + encodeURIComponent("\\\"" + team + "\" " + t[9][i]);
+    if (i === 1 && club) url = lang === "ar" && club === clubs[0] ? "https://www.alahlyegypt.com/ar/football/schedule" : club[1];
+    a.href = url; a.rel = "noopener";
+    return a;
+  }));
+  $("links").hidden = false;
+}
+
+function setLang(code) {
+  const old = order.indexOf(lang), i = order.indexOf(code), t = L[code];
+  lang = code;
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+  q("header p").textContent = "🦅 " + t[1] + " ⚽";
+  document.querySelectorAll("nav a").forEach((a, n) => a.textContent = t[2][n]);
+  q("#finder h2").textContent = "🔎 " + t[3];
+  $("team").placeholder = t[4];
+  q("#form button").textContent = t[5];
+  q("#clubs h2").textContent = "⭐ " + t[6];
+  q("footer").textContent = "Mohamed Mobarak — " + t[7] + " ⚽";
+  $("quick").replaceChildren(...clubs.map(c => {
+    const b = document.createElement("button");
+    b.textContent = c[0][i];
+    b.onclick = () => { open_(c[0][i]); $("finder").scrollIntoView(); };
+    return b;
+  }));
+  [...$("langs").children].forEach(b => b.classList.toggle("on", b.dataset.code === code));
+  if (current) {
+    const club = clubs.find(c => c[0][old] === current);
+    open_(club ? club[0][i] : current);
+  }
+  fillNations();
+  try { localStorage.setItem("lang", code); } catch {}
+}
+
+// كل المنتخبات
+const codes = "AF AL DZ AS AD AO AI AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BA BW BR VG BN BG BF BI KH CM CA CV KY CF TD CL CN CO KM CG CD CK CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FO FJ FI FR GA GM GE DE GH GI GR GD GU GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MR MU MX MD MN ME MS MA MZ MM NA NP NL NC NZ NI NE NG KP MK NO OM PK PS PA PG PY PE PH PL PT PR QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TC UG UA AE GB-ENG GB-SCT GB-WLS GB-NIR US VI UY UZ VU VE VN YE ZM ZW".split(" ");
+const british = {
+ "GB-ENG":["إنجلترا","England","Angleterre","Inglaterra","英格兰","イングランド"],
+ "GB-SCT":["اسكتلندا","Scotland","Écosse","Escocia","苏格兰","スコットランド"],
+ "GB-WLS":["ويلز","Wales","Pays de Galles","Gales","威尔士","ウェールズ"],
+ "GB-NIR":["أيرلندا الشمالية","Northern Ireland","Irlande du Nord","Irlanda del Norte","北爱尔兰","北アイルランド"]
+};
+const natName = {ar:"منتخب {}", en:"{} national football team", fr:"Équipe de football : {}", es:"Selección de fútbol de {}", zh:"{}国家足球队", ja:"サッカー{}代表"};
+const natTitles = {ar:"المنتخبات",en:"National teams",fr:"Équipes nationales",es:"Selecciones",zh:"国家队",ja:"代表チーム"};
+function fillNations() {
+  const i = order.indexOf(lang);
+  const names = new Intl.DisplayNames([lang], {type: "region"});
+  const list = codes.map(c => british[c] ? british[c][i] : names.of(c)).sort((a, b) => a.localeCompare(b, lang));
+  $("natTitle").textContent = "🌍 " + natTitles[lang];
+  $("nat").replaceChildren(new Option(natTitles[lang] + "…", ""), ...list.map(n => new Option(n, natName[lang].replace("{}", n))));
+}
+$("nat").onchange = () => { if ($("nat").value) { open_($("nat").value); $("finder").scrollIntoView(); } };
+
+order.forEach(code => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = L[code][0]; b.dataset.code = code;
+  b.onclick = () => setLang(code);
+  $("langs").append(b);
+});
+$("form").onsubmit = e => { e.preventDefault(); const t = $("team").value.trim(); if (t) open_(t); };
+let saved = "ar";
+try { saved = localStorage.getItem("lang") || "ar"; } catch {}
+setLang(L[saved] ? saved : "ar");
+</script>
+</body>
+</html>
