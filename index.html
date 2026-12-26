@@ -1,295 +1,221 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mobarak Football | عالم كرة القدم</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohamed Mobarak | عالم كرة القدم</title>
 <style>
-:root{--bg:#080b10;--panel:#111720;--panel2:#18212c;--gold:#e8b83e;--red:#c90016;--text:#f5f5f5;--muted:#9ba7b5;--line:#273341}
+:root{--red:#c90016;--gold:#e8b83e;--bg:#080808;--panel:#121212;--muted:#aaa}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif}
-header{background:#0c1119;border-bottom:2px solid var(--gold);padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:24px;font-weight:bold;color:var(--gold)}
-.logo span{color:white}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0}
-.lang{background:var(--panel2);color:white;padding:9px;border-radius:8px}
-.hero{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#171d27,#080b10)}
-.hero h1{color:var(--gold);font-size:30px;margin:5px}
-.hero p{color:var(--muted)}
-.container{width:min(1150px,94%);margin:22px auto}
-nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0;margin-bottom:18px}
-nav button{white-space:nowrap;background:var(--panel);color:white;padding:12px 17px;border:1px solid var(--line);border-radius:9px}
-nav button.active,nav button:hover{background:var(--gold);color:#111}
-.section-title{color:var(--gold);border-right:4px solid var(--red);padding-right:10px;margin:20px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px}
-.card h3{margin:0 0 12px;color:var(--gold)}
-.muted{color:var(--muted);font-size:13px}
-.score{font-size:23px;font-weight:bold;color:var(--gold);text-align:center;margin:12px}
-.teams{display:flex;justify-content:space-around;align-items:center;text-align:center;gap:10px}
-.team{flex:1;overflow-wrap:anywhere}
-.team b{display:block;margin:6px 0}
-.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#263444;color:#ddd;font-size:12px}
-.live{background:#5b1018;color:#ff8b95}
-.action{background:var(--gold);color:#111;padding:9px 13px;border-radius:8px;margin:5px 0}
-.secondary{background:var(--panel2);color:white;border:1px solid var(--line);padding:9px 13px;border-radius:8px}
-.search{display:flex;gap:8px;margin:15px 0}
-.search input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:white;padding:12px}
-#content{min-height:240px}
-.loading,.empty,.error{text-align:center;padding:30px;color:var(--muted)}
-.error{color:#ff8b95}
-table{width:100%;border-collapse:collapse;background:var(--panel);font-size:14px}
-td,th{padding:11px 8px;border-bottom:1px solid var(--line);text-align:center}
-th{color:var(--gold)}
-.table-wrap{overflow-x:auto;border-radius:10px}
-footer{text-align:center;color:var(--muted);padding:28px;border-top:1px solid var(--line);margin-top:40px}
-a{color:var(--gold)}
-@media(max-width:600px){.hero h1{font-size:23px}.logo{font-size:20px}.container{width:94%}}
+html{scroll-behavior:smooth;scroll-padding-top:75px}
+body{margin:0;background:var(--bg);color:#f7f4ee;font-family:Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1000px,94%);margin:auto}
+header{padding:24px 12px;background:linear-gradient(110deg,#3b0a0c,#080808 45%,#080d16);text-align:center}
+h1{margin:0;color:#f6d47b;font:bold clamp(1.8rem,8vw,3.5rem) Georgia,serif}
+header p{margin:8px 0 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:#0c0c0c;border-block:1px solid #9b742a;display:flex;overflow-x:auto;padding:8px;z-index:5}
+nav a{padding:10px 14px;border-radius:9px;font-weight:bold;white-space:nowrap}
+nav a:hover,nav a:first-child{background:var(--red)}
+.box{margin-top:18px;border:1px solid #72521b;border-radius:15px;background:var(--panel);overflow:hidden}
+.box h2{margin:0;padding:12px 16px;background:linear-gradient(100deg,#d00018,#70000b);font-size:1.08rem}
+.body{padding:15px;line-height:1.8}
+form,.toolbar{display:flex;flex-wrap:wrap;gap:9px}
+input,select{min-width:0;padding:12px;border:2px solid var(--gold);border-radius:11px;background:#f5f5f5;color:#111;font-size:1rem}
+input{flex:1}
+button{border:0;border-radius:10px;padding:11px 16px;background:var(--red);color:#fff;font-weight:bold;cursor:pointer}
+button.secondary{background:#282828;border:1px solid #76571f;color:#f7e5b5}
+button:disabled{opacity:.55;cursor:wait}
+.links,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.links[hidden]{display:none}
+.links a,.quickbtn{display:block;text-align:center;padding:12px 8px;border:1px solid #76571f;border-radius:10px;background:#19090a;color:#f7e5b5;font-weight:bold}
+.quickbtn{width:100%}
+.card{background:#191919;border:1px solid #493719;border-radius:12px;padding:12px;min-width:0}
+.card strong{color:#f5d27a}
+.card small,.muted{color:var(--muted)}
+.match{text-align:center}
+.score{font-size:1.25rem;color:#f5d27a;font-weight:bold;margin:6px}
+.rowline{padding:9px 0;border-bottom:1px solid #333}
+.status{padding:8px;border-radius:9px;background:#202020;margin:8px 0;color:#f4d27b}
+.error{color:#ff9b9b}
+.success{color:#a6e6a6}
+#langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px}
+#langs button{padding:6px 12px;background:#222}
+#langs button.on{background:var(--gold);color:#000}
+section .body select{width:100%}
+footer{margin-top:30px;border-top:1px solid #8b6420;padding:20px;text-align:center;color:#e9c15c}
+@media(max-width:520px){.body{padding:12px}.box h2{font-size:1rem}.links{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">MOBARAK <span>FOOTBALL</span></div>
- <select class="lang" id="language" onchange="changeLanguage()">
-  <option value="ar">العربية</option>
-  <option value="en">English</option>
-  <option value="fr">Français</option>
-  <option value="es">Español</option>
-  <option value="zh">中文</option>
-  <option value="ja">日本語</option>
- </select>
-</header>
+<header id="home"><h1 dir="ltr">Mohamed Mobarak</h1><p>🦅 بوابتك لعالم كرة القدم ⚽</p></header>
+<div id="langs"></div>
+<nav>
+<a href="#home">الرئيسية</a><a href="#finder">الأخبار</a><a href="#finder">الانتقالات</a>
+<a href="#live">المباريات</a><a href="#clubs">الفرق</a><a href="#leagues">البطولات</a>
+</nav>
+<main class="wrap">
+<section class="box" id="finder"><h2>🔎 ابحث عن أي فريق</h2><div class="body">
+<form id="form"><input id="team" type="search" placeholder="مثال: الأهلي، ريال مدريد..." aria-label="اسم الفريق" required><button id="searchBtn">ابحث</button></form>
+<div class="links" id="links" hidden></div>
+</div></section>
 
-<section class="hero">
- <h1>عالم كرة القدم بين يديك</h1>
- <p>المباريات والنتائج والبطولات والفرق واللاعبون</p>
-</section>
+<section class="box"><h2 id="natTitle">🌍 المنتخبات</h2><div class="body"><select id="nat"></select></div></section>
+<section class="box" id="clubs"><h2>⭐ أندية تتابعها</h2><div class="body links" id="quick" style="margin:0"></div></section>
 
-<main class="container">
- <nav id="navigation">
-  <button class="active" onclick="showSection('live',this)">🔴 مباشر</button>
-  <button onclick="showSection('today',this)">مباريات اليوم</button>
-  <button onclick="showSection('upcoming',this)">القادمة</button>
-  <button onclick="showSection('results',this)">النتائج</button>
-  <button onclick="showSection('leagues',this)">البطولات</button>
-  <button onclick="showSection('teams',this)">الفرق</button>
-  <button onclick="showSection('search',this)">بحث</button>
- </nav>
- <div id="content"><div class="loading">جاري تحميل المباريات...</div></div>
+<section class="box" id="live"><h2>🔴 المباريات المباشرة</h2><div class="body">
+<div class="toolbar"><button onclick="loadSection('live')">تحديث المباريات المباشرة</button></div>
+<div id="liveStatus" class="status">اضغط على تحديث المباريات المباشرة لجلب البيانات.</div><div id="liveData" class="cards"></div>
+</div></section>
+
+<section class="box" id="fixtures"><h2>⚽ المباريات والنتائج</h2><div class="body">
+<div class="toolbar"><button onclick="loadSection('fixtures')">عرض المباريات</button><button class="secondary" onclick="loadSection('fixtures')">تحديث</button></div>
+<div id="fixturesStatus" class="status">اضغط على عرض المباريات لجلب البيانات.</div><div id="fixturesData" class="cards"></div>
+</div></section>
+
+<section class="box" id="leagues"><h2>🏆 البطولات والدوريات</h2><div class="body">
+<div class="toolbar"><button onclick="loadSection('leagues')">عرض البطولات</button><button class="secondary" onclick="loadSection('leagues')">تحديث</button></div>
+<div id="leaguesStatus" class="status">اضغط على عرض البطولات لجلب البيانات.</div><div id="leaguesData" class="cards"></div>
+</div></section>
+
+<section class="box" id="details"><h2>📋 تفاصيل مختارة</h2><div class="body"><div id="detailStatus" class="muted">عند اختيار عنصر من البيانات ستظهر تفاصيله هنا بطريقة منظمة.</div><div id="detailData"></div></div></section>
 </main>
-
-<footer>© 2026 Mobarak Football - جميع الحقوق محفوظة</footer>
+<footer><strong>Mohamed Mobarak</strong><br>كرة القدم شغف لا ينتهي ⚽</footer>
 
 <script>
-const API="https://mobarak-football-api.mohamedmahmoud15082010.workers.dev/v1";
-const content=document.getElementById("content");
-let fixtures=[],currentSection="live";
-
-function getArray(data){
+"use strict";
+const API_BASE = "https://mobarak-football-api.mohamedmahmoud15082010.workers.dev/v1";
+const $ = id => document.getElementById(id);
+const order = ["ar","en","fr","es","zh","ja"];
+const L = {
+ar:["العربية","بوابتك لعالم كرة القدم",["الرئيسية","الأخبار","الانتقالات","المباريات","الفرق","البطولات"],"ابحث عن أي فريق","اكتب اسم الفريق","ابحث","أندية تتابعها","كرة القدم شغف لا ينتهي",["ترتيب الفريق","المباريات القادمة","آخر الأخبار","الانتقالات","اللاعبون","كل شيء"],["ترتيب الدوري","المباريات القادمة والمواعيد","آخر الأخبار اليوم","انتقالات وصفقات","قائمة اللاعبين","كرة القدم"]],
+en:["English","Your gateway to world football",["Home","News","Transfers","Matches","Teams","Leagues"],"Search for any team","Type a team name","Search","Clubs you follow","Football, a passion that never ends",["Standings","Next matches","Latest news","Transfers","Players","Everything"],["league standings","fixtures","latest news","transfers","squad players","football club"]],
+fr:["Français","Votre porte vers le football mondial",["Accueil","Actualités","Transferts","Matchs","Équipes","Ligues"],"Chercher une équipe","Nom de l’équipe","Chercher","Vos clubs","Le football, une passion sans fin",["Classement","Prochains matchs","Actualités","Transferts","Joueurs","Tout"],["classement","calendrier des matchs","actualités","transferts","effectif","football"]],
+es:["Español","Tu puerta al fútbol mundial",["Inicio","Noticias","Fichajes","Partidos","Equipos","Ligas"],"Busca cualquier equipo","Nombre del equipo","Buscar","Tus clubes","El fútbol, una pasión sin fin",["Clasificación","Próximos partidos","Noticias","Fichajes","Jugadores","Todo"],["clasificación","calendario","noticias","fichajes","plantilla","fútbol"]],
+zh:["中文","世界足球门户",["首页","新闻","转会","赛程","球队","联赛"],"搜索任意球队","输入球队名称","搜索","关注的俱乐部","足球，永不止息的热爱",["积分榜","下一场比赛","最新消息","转会","球员","全部"],["联赛积分榜","赛程","新闻","转会","球员名单","足球"]],
+ja:["日本語","世界のサッカーへの入口",["ホーム","ニュース","移籍","試合","チーム","リーグ"],"チームを検索","チーム名を入力","検索","注目のクラブ","サッカーへの情熱は終わらない",["順位表","次の試合","最新ニュース","移籍","選手","すべて"],["順位表","試合日程","ニュース","移籍情報","選手一覧","サッカー"]]
+};
+const clubs=[
+[["الأهلي","Al Ahly","Al Ahly","Al Ahly","开罗国民","アル・アハリ"],"https://www.alahlyegypt.com/en/football/schedule"],
+[["ريال مدريد","Real Madrid","Real Madrid","Real Madrid","皇家马德里","レアル・マドリード"],"https://www.realmadrid.com/en-US/football/schedule"],
+[["ليفربول","Liverpool","Liverpool","Liverpool","利物浦","リヴァプール"],"https://www.liverpoolfc.com/fixtures"],
+[["مانشستر سيتي","Manchester City","Manchester City","Manchester City","曼城","マンチェスター・シティ"],"https://www.mancity.com/fixtures"],
+[["برشلونة","Barcelona","Barcelone","Barcelona","巴塞罗那","バルセロナ"],"https://www.fcbarcelona.com/en/football/first-team/calendar"],
+[["بايرن ميونخ","Bayern Munich","Bayern Munich","Bayern de Múnich","拜仁慕尼黑","バイエルン・ミュンヘン"],"https://fcbayern.com/en/fixtures/profis/alle"]
+];
+let lang="ar",current="";
+const norm=t=>String(t||"").toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").trim();
+function open_(team){
+ current=team;$("team").value=team;
+ const t=L[lang],club=clubs.find(c=>c[0].some(n=>norm(n)===norm(team)));
+ const icons=["🏆","📅","📰","🔄","👥","🌐"];
+ $("links").replaceChildren(...t[8].map((label,i)=>{
+  const a=document.createElement("a");a.textContent=icons[i]+" "+label;
+  let url="https://duckduckgo.com/?q="+encodeURIComponent('"'+team+'" '+t[9][i]);
+  if(i===1&&club)url=club[1];
+  a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;
+ }));
+ $("links").hidden=false;
+}
+function setLang(code){
+ const i=order.indexOf(code),t=L[code];lang=code;
+ document.documentElement.lang=code;document.documentElement.dir=code==="ar"?"rtl":"ltr";
+ document.querySelector("header p").textContent="🦅 "+t[1]+" ⚽";
+ document.querySelectorAll("nav a").forEach((a,n)=>a.textContent=t[2][n]);
+ document.querySelector("#finder h2").textContent="🔎 "+t[3];
+ $("team").placeholder=t[4];$("searchBtn").textContent=t[5];
+ document.querySelector("#clubs h2").textContent="⭐ "+t[6];
+ document.querySelector("footer").textContent="Mohamed Mobarak — "+t[7]+" ⚽";
+ $("quick").replaceChildren(...clubs.map(c=>{
+  const b=document.createElement("button");b.className="quickbtn";b.textContent=c[0][i];
+  b.onclick=()=>{open_(c[0][i]);$("finder").scrollIntoView()};return b;
+ }));
+ [...$("langs").children].forEach(b=>b.classList.toggle("on",b.dataset.code===code));
+ if(current){const club=clubs.find(c=>c[0].some(n=>norm(n)===norm(current)));open_(club?club[0][i]:current)}
+ fillNations();
+ try{localStorage.setItem("lang",code)}catch(e){}
+}
+const codes="AF AL DZ AS AD AO AI AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BA BW BR VG BN BG BF BI KH CM CA CV KY CF TD CL CN CO KM CG CD CK CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FO FJ FI FR GA GM GE DE GH GI GR GD GU GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MR MU MX MD MN ME MS MA MZ MM NA NP NL NC NZ NI NE NG KP MK NO OM PK PS PA PG PY PE PH PL PT PR QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TC UG UA AE GB-ENG GB-SCT GB-WLS GB-NIR US VI UY UZ VU VE VN YE ZM ZW".split(" ");
+const british={"GB-ENG":["إنجلترا","England","Angleterre","Inglaterra","英格兰","イングランド"],"GB-SCT":["اسكتلندا","Scotland","Écosse","Escocia","苏格兰","スコットランド"],"GB-WLS":["ويلز","Wales","Pays de Galles","Gales","威尔士","ウェールズ"],"GB-NIR":["أيرلندا الشمالية","Northern Ireland","Irlande du Nord","Irlanda del Norte","北爱尔兰","北アイルランド"]};
+const natName={ar:"منتخب {}",en:"{} national football team",fr:"Équipe de football : {}",es:"Selección de fútbol de {}",zh:"{}国家足球队",ja:"サッカー{}代表"};
+const natTitles={ar:"المنتخبات",en:"National teams",fr:"Équipes nationales",es:"Selecciones",zh:"国家队",ja:"代表チーム"};
+function fillNations(){
+ const i=order.indexOf(lang),names=new Intl.DisplayNames([lang],{type:"region"});
+ const list=codes.map(c=>british[c]?british[c][i]:names.of(c)).filter(Boolean).sort((a,b)=>a.localeCompare(b,lang));
+ $("natTitle").textContent="🌍 "+natTitles[lang];
+ $("nat").replaceChildren(new Option(natTitles[lang]+"…",""),...list.map(n=>new Option(n,natName[lang].replace("{}",n))));
+}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function findArray(data){
  if(Array.isArray(data))return data;
- if(data&&Array.isArray(data.data))return data.data;
- if(data&&Array.isArray(data.results))return data.results;
- if(data&&Array.isArray(data.fixtures))return data.fixtures;
- if(data&&Array.isArray(data.teams))return data.teams;
- if(data&&Array.isArray(data.leagues))return data.leagues;
  if(data&&typeof data==="object"){
-  for(const value of Object.values(data)){
-   if(Array.isArray(value))return value;
-  }
+  for(const k of ["data","results","items","fixtures","leagues","matches"])if(Array.isArray(data[k]))return data[k];
+  for(const v of Object.values(data))if(Array.isArray(v))return v;
  }
  return [];
 }
-async function api(path){
- const response=await fetch(API+path);
- const data=await response.json();
- if(!response.ok||data.success===false)throw new Error(data.message||data.error||"تعذر تحميل البيانات");
- return data;
+function val(o,keys){
+ for(const k of keys){const v=o?.[k];if(v!==undefined&&v!==null&&v!=="")return v}
+ return "";
 }
-function first(obj,keys,fallback="—"){
- for(const key of keys){
-  if(obj&&obj[key]!==undefined&&obj[key]!==null&&obj[key]!=="")return obj[key];
- }
- return fallback;
+function teamName(x){
+ if(typeof x==="string")return x;
+ return val(x,["name","shortName","title","displayName"])||"فريق";
 }
-function teamName(obj,side){
- const nested=obj?.[side];
- if(nested&&typeof nested==="object")return first(nested,["name","teamName","shortName"]);
- return first(obj,side==="home"?["homeTeamName","home_team_name","homeName","home_team"]:["awayTeamName","away_team_name","awayName","away_team"]);
+function matchCard(x){
+ const home=teamName(x.homeTeam||x.home||x.localteam||x.team1||x.participants?.[0]);
+ const away=teamName(x.awayTeam||x.away||x.visitorteam||x.team2||x.participants?.[1]);
+ const date=val(x,["date","starting_at","kickoff","matchDate","timestamp"]);
+ const score=val(x,["score","scores","result"]);
+ const hs=val(x,["homeScore","home_score","goalsHome"]);
+ const as=val(x,["awayScore","away_score","goalsAway"]);
+ const status=val(x,["status","state","time"])||"موعد المباراة";
+ const league=teamName(x.league||x.competition||x.tournament||{name:val(x,["leagueName","competitionName"])});
+ return `<article class="card match"><small>${esc(league)}</small><strong>${esc(home)}</strong><div class="score">${esc(score||((hs!==""||as!=="")?hs+" - "+as:"VS"))}</div><strong>${esc(away)}</strong><div class="muted">${esc(date)} ${esc(status)}</div><button class="secondary" onclick="showDetails(${encodeURIComponent(JSON.stringify(x))})">التفاصيل</button></article>`;
 }
-function matchDate(m){
- return first(m,["date","startTime","start_time","matchDate","datetime","fixtureDate"],"");
+function genericCard(x,type){
+ const name=teamName(x)||val(x,["countryName","country"])||"عنصر";
+ const country=typeof x.country==="object"?teamName(x.country):val(x,["countryName","country"]);
+ const season=val(x,["season","year"]);
+ const id=val(x,["id","apiId","leagueId","teamId"]);
+ return `<article class="card"><strong>${esc(name)}</strong>${country?`<div class="muted">الدولة: ${esc(country)}</div>`:""}${season?`<div class="muted">الموسم: ${esc(season)}</div>`:""}${id?`<div class="muted">المعرّف: ${esc(id)}</div>`:""}<button class="secondary" onclick="showDetails(${encodeURIComponent(JSON.stringify(x))})">عرض التفاصيل</button></article>`;
 }
-function matchStatus(m){
- return String(first(m,["status","state","matchStatus","fixtureStatus"],"")).toLowerCase();
+function showDetails(encoded){
+ let x;try{x=JSON.parse(decodeURIComponent(encoded))}catch(e){return}
+ $("detailStatus").textContent="تفاصيل العنصر";
+ const entries=Object.entries(x||{}).filter(([k,v])=>v!==null&&typeof v!=="object"&&String(v).length);
+ $("detailData").innerHTML=entries.length?entries.map(([k,v])=>`<div class="rowline"><strong>${esc(k)}:</strong> ${esc(v)}</div>`).join(""):`<div class="status">تم اختيار العنصر، لكن تفاصيله المتداخلة تحتاج إلى نقطة API مخصصة.</div>`;
+ $("details").scrollIntoView({behavior:"smooth"});
 }
-function matchScore(m){
- const home=first(m,["homeScore","home_score","scoreHome","homeGoals"],"–");
- const away=first(m,["awayScore","away_score","scoreAway","awayGoals"],"–");
- if(m.score&&typeof m.score==="object"){
-  return first(m.score,["home","homeScore"],home)+" - "+first(m.score,["away","awayScore"],away);
- }
- return home+" - "+away;
-}
-function matchId(m){
- return first(m,["id","fixtureId","fixture_id","eventId"],"");
-}
-function dateText(value){
- if(!value)return "موعد غير محدد";
- const d=new Date(value);
- return isNaN(d)?"":d.toLocaleString("ar-EG");
-}
-function isLive(m){
- const s=matchStatus(m);
- return /live|in.?play|playing|1h|2h|half|مباشر/.test(s);
-}
-function isFinished(m){
- const s=matchStatus(m);
- return /finished|complete|ended|full.?time|ft|مكتمل|انتهت/.test(s);
-}
-function isToday(m){
- const d=new Date(matchDate(m));
- const now=new Date();
- return !isNaN(d)&&d.toDateString()===now.toDateString();
-}
-function renderMatches(list){
- if(!list.length){content.innerHTML='<div class="empty">لا توجد مباريات لعرضها حاليًا.</div>';return}
- content.innerHTML='<h2 class="section-title">المباريات</h2><div class="grid">'+list.map(m=>{
-  const id=matchId(m);
-  const status=matchStatus(m);
-  return `<article class="card">
-   <div class="muted">${escapeHTML(first(m,["leagueName","league_name","competitionName","tournamentName"],"مباراة"))}</div>
-   <div class="teams">
-    <div class="team"><b>${escapeHTML(teamName(m,"home"))}</b></div>
-    <div><div class="score">${escapeHTML(matchScore(m))}</div><span class="status ${isLive(m)?"live":""}">${escapeHTML(status||"موعد المباراة")}</span></div>
-    <div class="team"><b>${escapeHTML(teamName(m,"away"))}</b></div>
-   </div>
-   <p class="muted" style="text-align:center">${escapeHTML(dateText(matchDate(m)))}</p>
-   ${id!=="—"?`<button class="action" onclick="fixtureDetails('${encodeURIComponent(id)}')">تفاصيل المباراة</button>`:""}
-  </article>`;
- }).join("")+'</div>';
-}
-function escapeHTML(value){
- return String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-async function showSection(section,button){
- currentSection=section;
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- if(section==="search"){renderSearch();return}
- content.innerHTML='<div class="loading">جاري تحميل البيانات...</div>';
+async function loadSection(which){
+ const paths={live:"/fixtures/live",fixtures:"/fixtures",leagues:"/leagues"};
+ const status=$(which+"Status"),target=$(which+"Data"),button=event?.currentTarget;
+ if(button){button.disabled=true;button.textContent="جارٍ التحميل…"}
+ status.className="status";status.textContent="جارٍ الاتصال بمصدر البيانات…";target.innerHTML="";
  try{
-  if(section==="live"){
-   const data=await api("/fixtures/live");
-   renderMatches(getArray(data));
-  }else if(["today","upcoming","results"].includes(section)){
-   if(!fixtures.length)fixtures=getArray(await api("/fixtures"));
-   let list=fixtures;
-   if(section==="today")list=fixtures.filter(isToday);
-   if(section==="upcoming")list=fixtures.filter(m=>!isLive(m)&&!isFinished(m)&&new Date(matchDate(m))>=new Date());
-   if(section==="results")list=fixtures.filter(isFinished);
-   renderMatches(list);
-  }else if(section==="leagues"){
-   const data=await api("/leagues");
-   renderLeagues(getArray(data));
-  }else if(section==="teams"){
-   const data=await api("/teams");
-   renderTeams(getArray(data));
+  const response=await fetch(API_BASE+paths[which],{headers:{"Accept":"application/json"}});
+  if(!response.ok)throw new Error("استجابة الخادم: "+response.status);
+  const json=await response.json();
+  if(json.success===false)throw new Error(json.error||"تعذر جلب البيانات");
+  const items=findArray(json);
+  if(!items.length){
+   status.textContent="تم الاتصال بنجاح، لكن لم تصل قائمة عناصر قابلة للعرض.";
+   if(json.data&&typeof json.data==="object")target.innerHTML=genericCard(json.data,which);
+  }else{
+   status.textContent="تم تحميل "+items.length+" عنصر بنجاح.";
+   target.innerHTML=items.map(x=>which==="leagues"?genericCard(x,which):matchCard(x)).join("");
   }
- }catch(error){showError(error)}
+  status.classList.add("success");
+ }catch(err){
+  status.className="status error";
+  status.textContent="لم نتمكن من تحميل البيانات: "+err.message+". تأكد من اتصال الإنترنت أو من إتاحة هذا المسار في الخدمة.";
+ }finally{if(button){button.disabled=false;button.textContent=which==="live"?"تحديث المباريات المباشرة":which==="fixtures"?"عرض المباريات":"عرض البطولات"}}
 }
-function showError(error){
- content.innerHTML='<div class="error">حدث خطأ أثناء تحميل البيانات.<br>'+escapeHTML(error.message)+'</div><button class="action" onclick="showSection(currentSection)">إعادة المحاولة</button>';
-}
-function renderLeagues(list){
- if(!list.length){content.innerHTML='<div class="empty">لم يتم العثور على بطولات.</div>';return}
- content.innerHTML='<h2 class="section-title">البطولات والدوريات</h2><div class="grid">'+list.map(l=>{
-  const id=first(l,["id","leagueId","league_id"],"");
-  return `<div class="card"><h3>${escapeHTML(first(l,["name","leagueName","title"]))}</h3>
-  <p class="muted">${escapeHTML(first(l,["countryName","country","country_name"],""))}</p>
-  ${id!=="—"?`<button class="action" onclick="standings('${encodeURIComponent(id)}')">عرض الترتيب</button>`:""}
-  </div>`;
- }).join("")+'</div>';
-}
-function renderTeams(list){
- if(!list.length){content.innerHTML='<div class="empty">لم يتم العثور على فرق.</div>';return}
- content.innerHTML='<h2 class="section-title">الفرق</h2><div class="grid">'+list.map(t=>{
-  const id=first(t,["id","teamId","team_id"],"");
-  return `<div class="card"><h3>${escapeHTML(first(t,["name","teamName","title"]))}</h3>
-  <p class="muted">${escapeHTML(first(t,["countryName","country"],""))}</p>
-  ${id!=="—"?`<button class="action" onclick="teamDetails('${encodeURIComponent(id)}')">تفاصيل الفريق</button>`:""}
-  </div>`;
- }).join("")+'</div>';
-}
-function renderSearch(){
- content.innerHTML='<h2 class="section-title">البحث عن فريق أو لاعب</h2><div class="search"><input id="searchInput" placeholder="اكتب اسم الفريق أو اللاعب"><button class="action" onclick="searchTeams()">بحث</button></div><div id="searchResults"></div>';
-}
-async function searchTeams(){
- const q=document.getElementById("searchInput").value.trim();
- if(!q)return;
- const box=document.getElementById("searchResults");
- box.innerHTML='<div class="loading">جاري البحث...</div>';
- try{
-  if(!fixtures.length)fixtures=getArray(await api("/teams"));
-  const found=fixtures.filter(t=>JSON.stringify(t).toLowerCase().includes(q.toLowerCase()));
-  box.innerHTML=found.length?found.map(t=>{
-   const id=first(t,["id","teamId","team_id"],"");
-   return `<div class="card"><b>${escapeHTML(first(t,["name","teamName","title"]))}</b><br>${id!=="—"?`<button class="action" onclick="teamDetails('${encodeURIComponent(id)}')">عرض الفريق</button>`:""}</div>`;
-  }).join(""):'<div class="empty">لا توجد نتائج مطابقة.</div>';
- }catch(e){box.innerHTML='<div class="error">'+escapeHTML(e.message)+'</div>'}
-}
-async function fixtureDetails(id){
- content.innerHTML='<div class="loading">جاري تحميل تفاصيل المباراة...</div>';
- try{
-  const data=await api("/fixtures/"+decodeURIComponent(id));
-  const item=data.data||data;
-  content.innerHTML='<button class="secondary" onclick="showSection(\'live\')">رجوع</button><h2 class="section-title">تفاصيل المباراة</h2><div class="card"><h3>'+escapeHTML(teamName(item,"home"))+' - '+escapeHTML(teamName(item,"away"))+'</h3><div class="score">'+escapeHTML(matchScore(item))+'</div><p>'+escapeHTML(dateText(matchDate(item)))+'</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:#ddd">'+escapeHTML(JSON.stringify(item,null,2))+'</pre></div><button class="action" onclick="fixtureEvents(\''+encodeURIComponent(id)+'\')">أحداث المباراة</button>';
- }catch(e){showError(e)}
-}
-async function fixtureEvents(id){
- content.innerHTML='<div class="loading">جاري تحميل أحداث المباراة...</div>';
- try{const data=await api("/fixtures/"+decodeURIComponent(id)+"/events");renderObject(data,"أحداث المباراة")}
- catch(e){showError(e)}
-}
-async function teamDetails(id){
- content.innerHTML='<div class="loading">جاري تحميل بيانات الفريق...</div>';
- try{
-  const data=await api("/teams/"+decodeURIComponent(id));
-  renderObject(data,"تفاصيل الفريق");
-  const btn=document.createElement("button");
-  btn.className="action";btn.textContent="عرض لاعبي الفريق";
-  btn.onclick=()=>teamPlayers(id);
-  content.appendChild(btn);
- }catch(e){showError(e)}
-}
-async function teamPlayers(id){
- content.innerHTML='<div class="loading">جاري تحميل اللاعبين...</div>';
- try{renderObject(await api("/teams/"+decodeURIComponent(id)+"/players"),"لاعبو الفريق")}
- catch(e){showError(e)}
-}
-async function standings(id){
- content.innerHTML='<div class="loading">جاري تحميل الترتيب...</div>';
- try{renderObject(await api("/leagues/"+decodeURIComponent(id)+"/standings"),"ترتيب البطولة")}
- catch(e){showError(e)}
-}
-function renderObject(data,title){
- content.innerHTML='<button class="secondary" onclick="showSection(\'leagues\')">رجوع</button><h2 class="section-title">'+escapeHTML(title)+'</h2><div class="card"><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:#eee">'+escapeHTML(JSON.stringify(data,null,2))+'</pre></div>';
-}
-function changeLanguage(){
- const lang=document.getElementById("language").value;
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-}
-async function start(){
- try{
-  const data=await api("/fixtures/live");
-  renderMatches(getArray(data));
- }catch(e){
-  content.innerHTML='<div class="error">تعذر تحميل المباريات المباشرة. استخدم القائمة لاختيار قسم آخر.</div>';
- }
-}
-function refresh(){showSection(currentSection)}
-start();
+$("nat").onchange=()=>{if($("nat").value){open_($("nat").value);$("finder").scrollIntoView()}};
+order.forEach(code=>{const b=document.createElement("button");b.type="button";b.textContent=L[code][0];b.dataset.code=code;b.onclick=()=>setLang(code);$("langs").append(b)});
+$("form").onsubmit=e=>{e.preventDefault();const t=$("team").value.trim();if(t)open_(t)};
+let saved="ar";try{saved=localStorage.getItem("lang")||"ar"}catch(e){}
+setLang(L[saved]?saved:"ar");
 </script>
 </body>
 </html>
